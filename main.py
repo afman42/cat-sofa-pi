@@ -254,11 +254,11 @@ def draw_sofa(c):
     c.rrect(482, 590, 568, 766, 28, TEAL)
     c.ellipse(524, 612, 44, 30, TEAL_LIGHT)
     c.ellipse(520, 620, 30, 18, TEAL_LIGHT, 160)
-    # claw slashes over left back cushion + armrest + seat
-    slashes(c, 536, 500, 512, 640, 5, 26, 7)
-    slashes(c, 548, 520, 530, 630, 4, 16, 4, edge=False)
-    slashes(c, 502, 628, 490, 748, 4, 18, 7)
-    slashes(c, 566, 650, 588, 700, 4, 14, 6)
+    # claw slashes over left back cushion + armrest + seat (darker, wider)
+    slashes(c, 536, 500, 512, 640, 5, 26, 8)
+    slashes(c, 548, 520, 530, 630, 4, 16, 5, edge=False)
+    slashes(c, 502, 628, 490, 748, 4, 18, 8)
+    slashes(c, 566, 650, 588, 700, 4, 14, 7)
     # torn gash (dark interior) on armrest front and cushion corner
     c.ellipse(520, 676, 30, 48, TEAL_IN)
     c.poly([(496, 640), (520, 652), (538, 640), (532, 700), (504, 716)], TEAL_IN)
@@ -270,16 +270,17 @@ def draw_sofa(c):
     c.poly([(486, 700), (452, 712), (462, 742), (494, 730)], TEAL_DARK)
     c.thick([(556, 648), (588, 640), (600, 660)], 3, TEAL_DARK, 200)
     c.thick([(482, 668), (456, 678)], 3, TEAL_DARK, 200)
-    # stuffing bursting out
-    c.stuff_puff(556, 616, 58)
-    c.stuff_puff(604, 578, 44)
-    c.stuff_puff(648, 620, 34)
-    c.stuff_puff(548, 706, 50)
-    c.stuff_puff(498, 730, 40)
-    c.stuff_puff(600, 690, 30)
-    c.stuff_puff(680, 588, 24)
-    c.stuff_puff(470, 640, 26)
-    c.stuff_puff(624, 654, 26)
+    # stuffing bursting out (burst enlarged)
+    c.stuff_puff(556, 616, 66)
+    c.stuff_puff(608, 570, 52)
+    c.stuff_puff(656, 622, 42)
+    c.stuff_puff(640, 556, 30)
+    c.stuff_puff(548, 706, 56)
+    c.stuff_puff(498, 730, 46)
+    c.stuff_puff(600, 690, 36)
+    c.stuff_puff(682, 586, 26)
+    c.stuff_puff(470, 640, 28)
+    c.stuff_puff(626, 654, 28)
     # loose threads hanging from gash
     c.thick([(530, 742), (520, 790), (534, 826), (518, 862)], 3, CREAM, 220)
     c.thick([(496, 738), (478, 780), (488, 812)], 3, TEAL_LIGHT, 230)
@@ -391,11 +392,11 @@ def draw_cat(c):
     # blush
     c.ellipse(212, 604, 24, 14, PINK, 110)
     c.ellipse(388, 604, 24, 14, PINK, 110)
-    # ---- smug half-closed eyes, looking away (left) ----
+    # ---- smug half-closed eyes, looking pointedly AWAY (right, off the damage) ----
     for ex, ey in ((252, 552), (348, 548)):
         c.ellipse(ex, ey + 4, 30, 22, AMBER)          # visible lower sliver
-        c.ellipse(ex - 6, ey + 8, 10, 15, INK)        # slit pupil, glancing away
-        c.circle(ex - 10, ey + 4, 4, WHITE, 220)      # glint
+        c.ellipse(ex + 8, ey + 6, 9, 14, INK)         # slit pupil glancing away
+        c.circle(ex + 12, ey + 2, 4, WHITE, 220)      # glint
         c.ellipse(ex, ey - 18, 34, 26, FUR)           # heavy relaxed upper lid
         c.thick([(ex - 30, ey - 4), (ex, ey + 3), (ex + 30, ey - 4)], 6, INK, 240)
         c.thick([(ex - 32, ey - 6), (ex - 38, ey - 12)], 4, INK, 200)
